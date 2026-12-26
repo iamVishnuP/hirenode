@@ -17,6 +17,33 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from rest_framework.authtoken.views import ObtainAuthToken
+
+from accounts.views import  EmployerSignUpView,EmployerProfileUpdateView,JobSeekerSignUpView,JobSeekerProfileUpdateView,SkillCreateView,SkillListView
+from job_management.views import JobCreateListView,JobRetrieveUpdateDeleteView
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    #token
+    path('token/',ObtainAuthToken.as_view()),
+
+    #accounts
+    path('employee/signup/',EmployerSignUpView.as_view()),
+    path('employees/',EmployerProfileUpdateView.as_view()),
+                                                                                                                                                                                        
+    path('jobseeker/signup/',JobSeekerSignUpView.as_view()),
+    path('jobseeker/',JobSeekerProfileUpdateView.as_view()),
+
+    path('skills/',SkillListView.as_view()),
+    path('skills/create/',SkillCreateView.as_view()),
+
+    #job_management
+    path('jobs/',JobCreateListView.as_view()),
+    path('job/<int:pk>/',JobSeekerProfileUpdateView.as_view()),
+
+
+
+
 ]
