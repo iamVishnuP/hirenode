@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'accounts',
     'job_management',
+    'apply_job_management',
+    
 ]
 
 MIDDLEWARE = [

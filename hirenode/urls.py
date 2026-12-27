@@ -20,7 +20,10 @@ from django.urls import path
 from rest_framework.authtoken.views import ObtainAuthToken
 
 from accounts.views import  EmployerSignUpView,EmployerProfileUpdateView,JobSeekerSignUpView,JobSeekerProfileUpdateView,SkillCreateView,SkillListView
+
 from job_management.views import JobCreateListView,JobRetrieveUpdateDeleteView
+
+from apply_job_management.views import JobApplicationCreateView,JobApplicationListView,JobApplicationRetrieveDeleteView
 
 
 urlpatterns = [
@@ -41,7 +44,14 @@ urlpatterns = [
 
     #job_management
     path('jobs/',JobCreateListView.as_view()),
-    path('job/<int:pk>/',JobSeekerProfileUpdateView.as_view()),
+    path('job/<int:pk>/',JobRetrieveUpdateDeleteView.as_view()),
+
+    #apply_job_management
+    path('job/<int:pk>/apply/', JobApplicationCreateView.as_view()),
+    path('applications/', JobApplicationListView.as_view()),
+    path('application/<int:pk>/', JobApplicationRetrieveDeleteView.as_view()),
+    
+
 
 
 
