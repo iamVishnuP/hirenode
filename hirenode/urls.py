@@ -23,7 +23,9 @@ from accounts.views import  EmployerSignUpView,EmployerProfileUpdateView,JobSeek
 
 from job_management.views import JobCreateListView,JobRetrieveUpdateDeleteView
 
-from apply_job_management.views import JobApplicationCreateView,JobApplicationListView,JobApplicationRetrieveDeleteView
+from apply_job_management.views import JobApplicationCreateView,JobApplicationListView,JobApplicationRetrieveDeleteView,JobListView,JobRetrieveView
+
+from job_application_management.views import  JobApplicantsListView, JobApplicationRetrieveView,ApplicationStatusUpdateView,InterviewListCreateView,InterviewRetrieveUpdateDeleteView
 
 
 urlpatterns = [
@@ -50,10 +52,21 @@ urlpatterns = [
     path('job/<int:pk>/apply/', JobApplicationCreateView.as_view()),
     path('applications/', JobApplicationListView.as_view()),
     path('application/<int:pk>/', JobApplicationRetrieveDeleteView.as_view()),
+    path('jobs/', JobListView.as_view()),
+    path('job/<int:pk>/', JobRetrieveView.as_view()),
+
+    #job_application_management
+    path('job/<int:pk>/applicants/',JobApplicantsListView.as_view()),
+    path('application/<int:pk>/',JobApplicationRetrieveView.as_view()),
+    path('application/<int:pk>/status/',ApplicationStatusUpdateView.as_view()),
+    path('application/<int:pk>/interviews/',InterviewListCreateView.as_view()),
+    path('interview/<int:pk>/',InterviewRetrieveUpdateDeleteView.as_view()),
+]
+
     
 
 
 
 
 
-]
+

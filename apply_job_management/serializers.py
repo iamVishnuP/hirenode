@@ -6,6 +6,8 @@ from apply_job_management.models import JobApplication
 from job_management.models import Job
 from job_management.serializers import JobSerializer
 
+from job_application_management.serializers import ApplicationStatusHistorySerializer
+
 
 class JobApplicationSerializer(serializers.ModelSerializer):
 
@@ -13,6 +15,9 @@ class JobApplicationSerializer(serializers.ModelSerializer):
     job_seeker = serializers.StringRelatedField(read_only=True)
 
     job = serializers.SerializerMethodField(read_only=True)
+
+    status_history = serializers.SerializerMethodField()
+
 
     class Meta:
         model = JobApplication
@@ -30,5 +35,16 @@ class JobApplicationSerializer(serializers.ModelSerializer):
         job_obj = Job.objects.get(id=obj.job.id)
 
         serializer_instance = JobSerializer(job_obj)
+
+        return serializer_instance.data
+
+    def get_status_history(self, obj):
+
+        history = obj.status_history.all()
+
+        serializer_instance = ApplicationStatusHistorySerializer(
+            history,
+            many=True
+        )
 
         return serializer_instance.data
