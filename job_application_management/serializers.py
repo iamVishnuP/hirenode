@@ -1,7 +1,7 @@
 
 from rest_framework import serializers
 
-from job_application_management.models import ApplicationStatusHistory,Interview
+from job_application_management.models import ApplicationStatusHistory,Interview,CandidateAIEvaluation
 
 from apply_job_management.models import JobApplication
 
@@ -54,3 +54,18 @@ class InterviewSerializer(serializers.ModelSerializer):
             )
 
         return attrs
+
+
+class CandidateAIEvaluationSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = CandidateAIEvaluation
+        fields = '__all__'
+        read_only_fields = [
+            'id',
+            'job_application',
+            'match_score',
+            'evaluation_result',
+            'job_requirements_snapshot',
+            'evaluated_at'
+        ]

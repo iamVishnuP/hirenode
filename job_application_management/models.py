@@ -74,3 +74,31 @@ class Interview(models.Model):
 
     class Meta:
         ordering = ["-interview_date", "-interview_time"]
+
+
+
+class CandidateAIEvaluation(models.Model):
+
+    job_application = models.OneToOneField(
+        JobApplication,
+        on_delete=models.CASCADE,
+        related_name="ai_evaluation"
+    )
+
+    match_score = models.PositiveSmallIntegerField()
+
+    evaluation_result = models.JSONField()
+
+    job_requirements_snapshot = models.JSONField()
+
+    evaluated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return (
+            f"AI Evaluation - "
+            f"{self.job_application.job_seeker.user.username} - "
+            f"{self.job_application.job.title}"
+        )
+
+    class Meta:
+        ordering = ["-evaluated_at"]

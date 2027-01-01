@@ -25,7 +25,7 @@ from job_management.views import JobCreateListView,JobRetrieveUpdateDeleteView
 
 from apply_job_management.views import JobApplicationCreateView,JobApplicationListView,JobApplicationRetrieveDeleteView,JobListView,JobRetrieveView
 
-from job_application_management.views import  JobApplicantsListView, JobApplicationRetrieveView,ApplicationStatusUpdateView,InterviewListCreateView,InterviewRetrieveUpdateDeleteView
+from job_application_management.views import  JobApplicantsListView, JobApplicationRetrieveView,ApplicationStatusUpdateView,InterviewListCreateView,InterviewRetrieveUpdateDeleteView,CandidateAIEvaluationView,CandidateAIEvaluationRetrieveView
 
 
 urlpatterns = [
@@ -61,6 +61,8 @@ urlpatterns = [
     path('application/<int:pk>/status/',ApplicationStatusUpdateView.as_view()),
     path('application/<int:pk>/interviews/',InterviewListCreateView.as_view()),
     path('interview/<int:pk>/',InterviewRetrieveUpdateDeleteView.as_view()),
+    path('application/<int:pk>/ai-evaluation/',CandidateAIEvaluationView.as_view()),
+    path('application/<int:pk>/ai-evaluation/result/',CandidateAIEvaluationRetrieveView.as_view()),
 ]
 
     

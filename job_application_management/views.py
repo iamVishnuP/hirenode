@@ -2,16 +2,18 @@
 from django.shortcuts import get_object_or_404
 from django.core.mail import send_mail
 
-from rest_framework.generics import ListAPIView,RetrieveAPIView,UpdateAPIView,ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from rest_framework.generics import ListAPIView,RetrieveAPIView,UpdateAPIView,ListCreateAPIView, RetrieveUpdateDestroyAPIView,CreateAPIView
 from rest_framework import authentication
+from rest_framework.exceptions import ValidationError
 
 from accounts.permissions import IsEmployer
 
 from apply_job_management.models import JobApplication
 from apply_job_management.serializers import JobApplicationSerializer
 
-from job_application_management.models import ApplicationStatusHistory,Interview
-from job_application_management.serializers import ApplicationStatusUpdateSerializer,InterviewSerializer
+from job_application_management.models import ApplicationStatusHistory,Interview,CandidateAIEvaluation
+from job_application_management.serializers import ApplicationStatusUpdateSerializer,InterviewSerializer,CandidateAIEvaluationSerializer
+from job_application_management.ai_matching import evaluate_candidate
 
 
 
@@ -172,4 +174,82 @@ class InterviewRetrieveUpdateDeleteView(RetrieveUpdateDestroyAPIView):
             from_email=None,
             recipient_list=[job_application.job_seeker.user.email],
             fail_silently=False
+        )
+
+
+
+
+class CandidateAIEvaluationView(CreateAPIView):
+
+    serializer_class = CandidateAIEvaluationSerializer
+
+    authentication_classes = [authentication.TokenAuthentication]
+    permission_classes = [IsEmployer]
+
+    def perform_create(self, serializer):
+
+        job_application = get_object_or_404(
+            JobApplication,
+            id=self.kwargs['pk'],
+            job__employer__user=self.request.user
+        )
+
+        # Prevent repeated AI evaluation calls
+
+        if CandidateAIEvaluation.objects.filter(
+            job_application=job_application
+        ).exists():
+
+            raise ValidationError(
+                "This application has already been evaluated."
+            )
+
+        try:
+
+            result = evaluate_candidate(job_application)
+
+            job = job_application.job
+
+            job_requirements_snapshot = {
+                "job_title": job.title,
+                "description": job.description,
+                "responsibilities": job.responsibilities,
+                "qualifications": job.qualifications,
+                "required_skills": list(
+                    job.required_skills.values_list(
+                        "name",
+                        flat=True
+                    )
+                ),
+                "minimum_experience": job.experience_min,
+                "maximum_experience": job.experience_max
+            }
+
+            serializer.save(
+                job_application=job_application,
+                match_score=result["match_score"],
+                evaluation_result=result["evaluation_result"],
+                job_requirements_snapshot=job_requirements_snapshot
+            )
+
+        except Exception as e:
+
+            raise ValidationError(
+                f"AI evaluation failed: {str(e)}"
+            )
+
+
+
+class CandidateAIEvaluationRetrieveView(RetrieveAPIView):
+
+    serializer_class = CandidateAIEvaluationSerializer
+
+    authentication_classes = [authentication.TokenAuthentication]
+    permission_classes = [IsEmployer]
+
+    def get_queryset(self):
+
+        return CandidateAIEvaluation.objects.filter(
+            job_application__id=self.kwargs['pk'],
+            job_application__job__employer__user=self.request.user
         )
