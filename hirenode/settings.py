@@ -190,3 +190,6 @@ REST_FRAMEWORK = {
         'user': '100/m'
     }
 }
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

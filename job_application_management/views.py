@@ -107,7 +107,8 @@ class InterviewListCreateView(ListCreateAPIView):
 
     def perform_create(self, serializer):
 
-        job_application = JobApplication.objects.get(
+        job_application = get_object_or_404(
+            JobApplication,
             id=self.kwargs['pk'],
             job__employer__user=self.request.user
         )

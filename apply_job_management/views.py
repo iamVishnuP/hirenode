@@ -1,4 +1,5 @@
 from django.core.mail import send_mail
+from django.shortcuts import get_object_or_404  
 
 from rest_framework.generics import CreateAPIView,ListAPIView,RetrieveDestroyAPIView,RetrieveAPIView
 from rest_framework import authentication
@@ -25,7 +26,8 @@ class JobApplicationCreateView(CreateAPIView):
 
     def perform_create(self, serializer):
 
-        job_obj = Job.objects.get(
+        job_obj = get_object_or_404(
+            Job,
             id=self.kwargs['pk'],
             status='published'
         )

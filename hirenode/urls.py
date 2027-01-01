@@ -16,6 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
 
 from rest_framework.authtoken.views import ObtainAuthToken
 
@@ -31,44 +33,46 @@ from job_application_management.views import  JobApplicantsListView, JobApplicat
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    #token
-    path('token/',ObtainAuthToken.as_view()),
+    # Authentication
+    path('token/', ObtainAuthToken.as_view()),
 
-    #accounts
-    path('employee/signup/',EmployerSignUpView.as_view()),
-    path('employees/',EmployerProfileUpdateView.as_view()),
-                                                                                                                                                                                        
-    path('jobseeker/signup/',JobSeekerSignUpView.as_view()),
-    path('jobseeker/',JobSeekerProfileUpdateView.as_view()),
+    # Accounts
+    path('employee/signup/', EmployerSignUpView.as_view()),
+    path('employees/', EmployerProfileUpdateView.as_view()),
 
-    path('skills/',SkillListView.as_view()),
-    path('skills/create/',SkillCreateView.as_view()),
+    path('jobseeker/signup/', JobSeekerSignUpView.as_view()),
+    path('jobseeker/', JobSeekerProfileUpdateView.as_view()),
 
-    #job_management
-    path('jobs/',JobCreateListView.as_view()),
-    path('job/<int:pk>/',JobRetrieveUpdateDeleteView.as_view()),
+    path('skills/', SkillListView.as_view()),
+    path('skills/create/', SkillCreateView.as_view()),
 
-    #apply_job_management
-    path('job/<int:pk>/apply/', JobApplicationCreateView.as_view()),
-    path('applications/', JobApplicationListView.as_view()),
-    path('application/<int:pk>/', JobApplicationRetrieveDeleteView.as_view()),
+    # Employer - Job Management
+    path('employer/jobs/', JobCreateListView.as_view()),
+    path('employer/jobs/<int:pk>/', JobRetrieveUpdateDeleteView.as_view()),
+
+    # Job Seeker - Job Discovery
     path('jobs/', JobListView.as_view()),
-    path('job/<int:pk>/', JobRetrieveView.as_view()),
+    path('jobs/<int:pk>/', JobRetrieveView.as_view()),
 
-    #job_application_management
-    path('job/<int:pk>/applicants/',JobApplicantsListView.as_view()),
-    path('application/<int:pk>/',JobApplicationRetrieveView.as_view()),
-    path('application/<int:pk>/status/',ApplicationStatusUpdateView.as_view()),
-    path('application/<int:pk>/interviews/',InterviewListCreateView.as_view()),
-    path('interview/<int:pk>/',InterviewRetrieveUpdateDeleteView.as_view()),
-    path('application/<int:pk>/ai-evaluation/',CandidateAIEvaluationView.as_view()),
-    path('application/<int:pk>/ai-evaluation/result/',CandidateAIEvaluationRetrieveView.as_view()),
+    # Job Seeker - Applications
+    path('job/<int:pk>/apply/', JobApplicationCreateView.as_view()),
+    path('my-applications/', JobApplicationListView.as_view()),
+    path('my-applications/<int:pk>/', JobApplicationRetrieveDeleteView.as_view()),
+
+    # Employer - Applicant Management
+    path('employer/jobs/<int:pk>/applicants/', JobApplicantsListView.as_view()),
+
+    path('employer/applications/<int:pk>/',JobApplicationRetrieveView.as_view()),
+    path('employer/applications/<int:pk>/status/',ApplicationStatusUpdateView.as_view()),
+
+    # Employer - Interviews
+    path('employer/applications/<int:pk>/interviews/',InterviewListCreateView.as_view()),
+    path('employer/interviews/<int:pk>/',InterviewRetrieveUpdateDeleteView.as_view()),
+
+    # Employer - AI Evaluation
+    path('employer/applications/<int:pk>/ai-evaluation/',CandidateAIEvaluationView.as_view()),
+    path('employer/applications/<int:pk>/ai-evaluation/result/',CandidateAIEvaluationRetrieveView.as_view()),
 ]
 
-    
-
-
-
-
-
-
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

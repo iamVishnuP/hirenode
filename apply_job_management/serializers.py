@@ -32,11 +32,7 @@ class JobApplicationSerializer(serializers.ModelSerializer):
         ]
     def get_job(self, obj):
 
-        job_obj = Job.objects.get(id=obj.job.id)
-
-        serializer_instance = JobSerializer(job_obj)
-
-        return serializer_instance.data
+        return JobSerializer(obj.job).data
 
     def get_status_history(self, obj):
 
