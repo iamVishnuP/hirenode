@@ -38,10 +38,10 @@ urlpatterns = [
 
     # Accounts
     path('employee/signup/', EmployerSignUpView.as_view()),
-    path('employees/', EmployerProfileUpdateView.as_view()),
+    path('employees/<int:pk>/', EmployerProfileUpdateView.as_view()),
 
     path('jobseeker/signup/', JobSeekerSignUpView.as_view()),
-    path('jobseeker/', JobSeekerProfileUpdateView.as_view()),
+    path('jobseeker/<int:pk>/', JobSeekerProfileUpdateView.as_view()),
 
     path('skills/', SkillListView.as_view()),
     path('skills/create/', SkillCreateView.as_view()),

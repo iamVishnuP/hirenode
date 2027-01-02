@@ -31,6 +31,12 @@ class EmployerProfileSerializer(ModelSerializer):
 
 class JobSeekerProfileSerializer(ModelSerializer):
 
+    skills = serializers.SlugRelatedField(
+        many=True,
+        queryset=Skill.objects.all(),
+        slug_field='name'
+    )
+
     class Meta:
         model=JobSeekerProfile
         fields='__all__'

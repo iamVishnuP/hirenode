@@ -21,6 +21,7 @@ class EmployerProfileUpdateView(UpdateAPIView):
     authentication_classes=[authentication.TokenAuthentication]
     permission_classes=[IsEmployer]
 
+   
     def get_queryset(self):
         return EmployerProfile.objects.filter(user=self.request.user)
 
